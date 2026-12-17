@@ -77,7 +77,7 @@ fun PontoApp(store: ConfigStore) {
             onGerar = {
                 hoje = LocalDate.now()
                 val diaAtual = dataEscolhida?.let(LocalDate::ofEpochDay) ?: hoje
-                horario = gerarHorario(diaAtual, cfg).lista().toIntArray()
+                horario = gerarHorario(diaAtual, cfg)?.lista()?.toIntArray()
             },
             onConfig = { emConfig = true },
         )

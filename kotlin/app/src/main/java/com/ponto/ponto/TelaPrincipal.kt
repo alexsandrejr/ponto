@@ -123,13 +123,18 @@ fun TelaPrincipal(
                         Spacer(Modifier.height(28.dp))
                         Button(
                             onClick = onGerar,
+                            enabled = cfg.escala(dia) != null,
                             modifier = Modifier.widthIn(max = 400.dp).fillMaxWidth().height(56.dp),
                             shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = Cor),
                         ) {
                             Icon(Icons.Filled.Autorenew, contentDescription = null, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Gerar horário", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                            Text(
+                                if (cfg.escala(dia) != null) "Gerar horário" else "Dia de folga",
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
                         }
                         Spacer(Modifier.height(28.dp))
                         CartaoHorario(horario)
@@ -206,8 +211,10 @@ private fun Cabecalho(
             }
         }
         Spacer(Modifier.height(4.dp))
+        val escala = cfg.escala(dia)
         Text(
-            "Jornada de ${horas(cfg.jornada(dia))}" + if (automatica) " · hoje" else "",
+            (if (escala != null) "Jornada de ${horas(escala.jornada)}" else "Folga (sem escala)") +
+                if (automatica) " · hoje" else "",
             fontSize = 13.sp,
             color = Cinza600,
         )

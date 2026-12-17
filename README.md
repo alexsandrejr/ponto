@@ -11,8 +11,21 @@ Todos estes valores podem ser alterados na tela de **Configurações** (engrenag
 - **Entrada:** entre 06:55 e 07:15.
 - **Saída almoço:** entre 11:55 e 12:10.
 - **Almoço:** de 1h00 a 1h10, então o retorno nunca fica antes de 12:55.
-- **Jornada:** 9h trabalhadas de segunda a quinta e 8h na sexta, com variação de ± 10 min (sem contar o almoço).
-- **Saída:** entre 16:55 e 17:10 de segunda a quinta, e entre 15:55 e 16:10 na sexta. A faixa da saída vence a jornada: se a jornada levaria a saída para fora dela, a saída fica no limite e a jornada do dia muda um pouco (por exemplo, 8h45 numa segunda com entrada às 07:15 e almoço de 1h10).
+- **Jornada e saída:** vêm da **escala** do dia (veja abaixo), com variação de ± 10 min na jornada (sem contar o almoço).
+- **A faixa da saída vence a jornada:** se a jornada levaria a saída para fora dela, a saída fica no limite e a jornada do dia muda um pouco (por exemplo, 8h45 numa segunda com entrada às 07:15 e almoço de 1h10).
+
+### Escalas
+
+Cada escala diz em quais dias da semana ela vale, a jornada e a faixa da saída. Dá para criar quantas escalas quiser em **Configurações**: marcar um dia que já está em outra escala passa ele para a escala atual. Dia que não está em nenhuma escala é **folga**: a tela mostra "Folga" e o botão de gerar fica desativado.
+
+| Escala padrão | Jornada | Saída |
+| --- | --- | --- |
+| Seg a Qui | 9h | 16:55 a 17:10 |
+| Sex | 8h | 15:55 a 16:10 |
+
+Sábado e domingo ficam de folga. Exemplo de outra escala: segunda, quinta e sexta com 8h saindo entre 15:55 e 16:10, e terça e quarta com 9h saindo entre 16:55 e 17:10.
+
+Quem atualiza de uma versão anterior mantém o que tinha configurado: os antigos campos de "segunda a quinta" e "sexta" viram as duas escalas.
 
 O app abre com a data de hoje. Tocando na data dá para escolher outro dia no calendário, e a jornada segue o dia escolhido. O botão "Voltar para hoje" retorna à data automática.
 
